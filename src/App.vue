@@ -44,7 +44,7 @@ function onAuthChanged() {
 
 <template>
   <div class="app-shell">
-    <header class="topbar">
+    <header class="topbar" :class="{ 'nav-open': menuOpen }">
       <RouterLink class="brand" to="/">
         <span class="brand-icon">SC</span>
         <span class="brand-text">
@@ -53,7 +53,7 @@ function onAuthChanged() {
         </span>
       </RouterLink>
 
-      <nav class="nav">
+      <nav class="nav" @click="closeMenu">
         <RouterLink to="/">Home</RouterLink>
         <RouterLink to="/products">Cars</RouterLink>
 
@@ -72,6 +72,12 @@ function onAuthChanged() {
 
         <RouterLink v-else to="/auth" class="nav-cta">Sign in</RouterLink>
       </nav>
+
+      <button class="hamburger" @click.stop="menuOpen = !menuOpen" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </header>
 
     <main class="page-body" @click="closeMenu">
